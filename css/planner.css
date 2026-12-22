@@ -1,0 +1,15 @@
+/* Planner-only styles (Shapnom)*/
+
+/* TODO (Shapnom): Add custom Planner View styles here */
+.phase-select {
+  margin-left: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

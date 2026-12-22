@@ -1,0 +1,9 @@
+/* Utility-only styles (Swapnomoy)*/
+
+/* TODO (Swapnomoy): Add custom Utility View styles here */
+.utility-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}

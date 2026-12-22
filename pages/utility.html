@@ -1,0 +1,36 @@
+/* Utility / Grid coordinator view (Swapnomoy) */
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridBridge — Utility View</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/utility.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-dot"></span><span>GridBridge</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="planner.html">Planner</a>
+      <a class="active" href="utility.html">Utility</a>
+      <a href="overview.html">Overview</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Utility & Grid Coordinator</h1>
+      <p>Review incoming phased power requests, toggle approvals, and manage peak-hour load shifting.</p>
+    </div>
+
+    <!-- TODO (Swapnomoy): Add extra filters or substation notes if needed -->
+    <div id="utilityList" class="grid grid-2"></div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utility.js"></script>
+</body>
+</html>

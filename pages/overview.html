@@ -1,0 +1,40 @@
+/* Community & Admin overview (Ramisha) */ 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridBridge — Campus Overview</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/overview.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-dot"></span><span>GridBridge</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="planner.html">Planner</a>
+      <a href="utility.html">Utility</a>
+      <a class="active" href="overview.html">Overview</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Community & Admin Overview</h1>
+      <p>Monitor cooling water use, noise levels (dB), permit status, and rollout timeline across all phases.</p>
+    </div>
+
+    <!-- TODO (Ramisha): Add simple bar charts or timeline visuals here -->
+    <div id="overviewStats" class="grid grid-3"></div>
+    <div class="card mt-2">
+      <h2>Phase Summary</h2>
+      <div id="overviewTable" class="mt-1"></div>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/overview.js"></script>
+</body>
+</html>

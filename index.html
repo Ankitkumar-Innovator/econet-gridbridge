@@ -1,0 +1,76 @@
+/* Role selector / entry screen (Ankit)*/
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridBridge — Select Role</title>
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>GridBridge</span>
+      <span class="badge">Econet Prototype</span>
+    </div>
+    <button class="btn btn-outline btn-sm" id="resetBtn" type="button">Reset Demo Data</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Phased AI Data Center Launch Portal</h1>
+      <p>
+        Manage early AI server capacity using partial grid power, modular battery storage,
+        and closed-loop liquid cooling while keeping noise and water use low.
+      </p>
+    </section>
+
+    <section class="grid grid-3" id="roleCards">
+      <a class="card role-card" href="pages/planner.html">
+        <span class="tag tag-blue">Data Center Planner</span>
+        <h2>Planner Console</h2>
+        <p>Select Hall 1 / Hall 2 phases, check grid + battery MW, and handle overload or permit alerts.</p>
+        <span class="card-link">Open Planner View →</span>
+      </a>
+
+      <a class="card role-card" href="pages/utility.html">
+        <span class="tag tag-amber">Utility / Grid Coordinator</span>
+        <h2>Grid Approvals</h2>
+        <p>Review incoming phased power requests, approve or hold stages, and shift peak-hour loads.</p>
+        <span class="card-link">Open Utility View →</span>
+      </a>
+
+      <a class="card role-card" href="pages/overview.html">
+        <span class="tag tag-green">Community & Admin</span>
+        <h2>Campus Overview</h2>
+        <p>Track cooling water use, noise levels (dB), permit status, and phase rollout timeline.</p>
+        <span class="card-link">Open Overview →</span>
+      </a>
+    </section>
+
+    <section class="card status-strip" id="quickStatus">
+      <!-- Populated automatically from js/data.js -->
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    const state = GridBridgeDB.load();
+    const strip = document.getElementById('quickStatus');
+    const active = state.phases.find(p => p.id === state.selectedPhaseId) || state.phases[0];
+
+    strip.innerHTML = `
+      <div><strong>Active Phase:</strong> ${active.name} (${active.status})</div>
+      <div><strong>Grid + Battery:</strong> ${active.gridMW} MW grid + ${active.batteryMW} MW battery</div>
+      <div><strong>Water / Noise:</strong> ${active.waterUse} | ${active.noiseDb} dB</div>
+    `;
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      GridBridgeDB.reset();
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>

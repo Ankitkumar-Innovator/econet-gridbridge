@@ -1,0 +1,13 @@
+/* Admin/community overview styles (Ramisha)*/
+
+/* TODO (Ramisha): Add custom Overview/chart styles here */
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.simple-table th, .simple-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
