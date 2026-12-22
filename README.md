@@ -1,21 +1,42 @@
-<<<<<<< HEAD
-/* # Quick run instructions + team ownership*/
+# GridBridge ⚡
 
-# GridBridge — Econet Prototype (Assessment 06 & 07)
+**A lightweight, interactive prototype for planning phased AI data center launches.**  
+Built collaboratively by **Team Econet** using vanilla HTML, CSS, and JavaScript — no backend required.
 
-Simple HTML, CSS, and JavaScript prototype for phased AI data center launches.
-Uses `localStorage` via `js/data.js` so all 3 roles share live state with no backend.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-1d4ed8?style=for-the-badge)](https://ankitkumar-innovator.github.io/econet-gridbridge/)
+![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JavaScript-374151?style=for-the-badge)
+![State](https://img.shields.io/badge/State-localStorage%20Sync-166534?style=for-the-badge)
+![Team](https://img.shields.io/badge/Team-4%20Contributors-f59e0b?style=for-the-badge)
 
-## Team Ownership
-- **Ankit:** `index.html`, `css/base.css`, `js/data.js`, `README.md`
-- **Shapnom:** `pages/planner.html`, `css/planner.css`, `js/planner.js`
-- **Swapnomoy:** `pages/utility.html`, `css/utility.css`, `js/utility.js`
-- **Ramisha:** `pages/overview.html`, `css/overview.css`, `js/overview.js`
+---
 
-## How to Run
-Open `index.html` in a browser (or use VS Code Live Server).
-Use **Reset Demo Data** on the top right of the home page anytime to restore defaults.
-=======
-# econet-gridbridge
-**GridBridge** — A lightweight HTML, CSS, and JavaScript prototype by Team Econet for planning phased AI data center launches using partial grid power, modular battery storage, and closed-loop liquid cooling, with interactive role views for Planners, Utility Coordinators, and Community/Admin Reviewers powered by `localStorage`.
->>>>>>> e137f8e4b4286e5d3830cda3955bf39e6cc86a0d
+## 📌 Problem & Solution
+
+**The Problem:**  
+An AI data center near a city faces a **4-year utility grid power delay**, uncertain permits and fuel supply for on-site generation, and community pushback over **noise and heavy water consumption**. Waiting for full grid capacity puts early AI customer contracts at risk.
+
+**Our Solution — GridBridge:**  
+Instead of an all-or-nothing 4-year wait, **GridBridge** models a **phased launch** combining:
+- **Partial grid power + modular battery storage (BESS)** to bring initial AI server halls online early.
+- **Closed-loop liquid cooling with dry coolers** to drastically reduce water consumption and keep outdoor noise low.
+- **Shared role-based coordination** between Planners, Utility Coordinators, and Community/Admin Reviewers using live browser state.
+
+---
+
+## ✨ Key Features
+
+- **Role Selector & Shared State (`index.html`)** — Switch between three stakeholder views with a live active-phase status strip and one-click **Reset Demo Data**.
+- **Planner Console (`pages/planner.html`)** — Select launch phases (**Hall 1** / **Hall 2**), inspect grid vs. battery MW splits, check cooling water/noise metrics, and handle **noise/permit limit alerts** with a fallback action before submitting.
+- **Utility & Grid Approvals (`pages/utility.html`)** — Review incoming phase requests, **Approve** or **Hold** stages, and automatically block approval whenever a phase exceeds the noise threshold.
+- **Community & Admin Overview (`pages/overview.html`)** — Track approved phases, total planned capacity (MW), average noise (dB), water recycling rates, and permit status in one summary dashboard.
+- **Zero-Backend Sync** — All views read and write to a single `localStorage` dataset via `js/data.js`, so actions taken in one role immediately reflect across the others.
+
+---
+
+## 🔄 End-to-End User Flow
+
+```text
+index.html (Role Selector)
+   ├──▶ Planner Console: Select Hall 2 → Sees Noise Alert (>55 dB) → Applies Fallback → Submits
+   ├──▶ Utility View: Reviews Request → Approves or Holds (blocked if limits exceeded)
+   └──▶ Community/Admin Overview: Monitors Approved Phases, MW, Water, Noise & Permits
