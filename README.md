@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* # Quick run instructions + team ownership*/
 
 # GridBridge — Econet Prototype (Assessment 06 & 07)
@@ -14,3 +15,7 @@ Uses `localStorage` via `js/data.js` so all 3 roles share live state with no bac
 ## How to Run
 Open `index.html` in a browser (or use VS Code Live Server).
 Use **Reset Demo Data** on the top right of the home page anytime to restore defaults.
+=======
+# econet-gridbridge
+**GridBridge** — A lightweight HTML, CSS, and JavaScript prototype by Team Econet for planning phased AI data center launches using partial grid power, modular battery storage, and closed-loop liquid cooling, with interactive role views for Planners, Utility Coordinators, and Community/Admin Reviewers powered by `localStorage`.
+>>>>>>> e137f8e4b4286e5d3830cda3955bf39e6cc86a0d
