@@ -1,59 +1,99 @@
-/* Phase selector + overload/permit alert logic (Swapnomoy) */
 
-/* TODO (Shapnom): Customize phase metrics, extra alerts, or validation logic here */
-const state = GridBridgeDB.load();
-const select = document.getElementById('phaseSelect');
-const details = document.getElementById('plannerDetails');
-const alertBox = document.getElementById('plannerAlert');
-const shiftBtn = document.getElementById('shiftLoadBtn');
-const submitBtn = document.getElementById('submitRequestBtn');
+const phase = document.getElementById("phase");
+const grid = document.getElementById("grid");
+const battery = document.getElementById("battery");
+const capacity = document.getElementById("capacity");
+const load = document.getElementById("load");
+const water = document.getElementById("water");
+const noise = document.getElementById("noise");
+const status = document.getElementById("status");
+const alertBox = document.getElementById("alert");
 
-function render() {
-  select.innerHTML = state.phases
-    .map(p => `<option value="${p.id}" ${p.id === state.selectedPhaseId ? 'selected' : ''}>${p.name}</option>`)
-    .join('');
+let data = {
+    "Hall 1": {
+        grid: 40,
+        battery: 20,
+        load: 50,
+        noise: 55,
+        water: "Low"
+    },
+    "Hall 2": {
+        grid: 70,
+        battery: 30,
+        load: 80,
+        noise: 65,
+        water: "High"
+    }
+};
 
-  const phase = state.phases.find(p => p.id === state.selectedPhaseId);
-  const overNoise = phase.noiseDb > state.limits.maxNoiseDb;
+function updatePlanner() {
+    const hall = data[phase.value];
+    const total = hall.grid + hall.battery;
 
-  details.innerHTML = `
-    <div class="grid grid-3">
-      <div class="card"><strong>Status</strong><div class="mt-1">${phase.status}</div></div>
-      <div class="card"><strong>Power Split</strong><div class="mt-1">${phase.gridMW} MW grid + ${phase.batteryMW} MW battery</div></div>
-      <div class="card"><strong>Cooling & Noise</strong><div class="mt-1">${phase.waterUse} · ${phase.noiseDb} dB</div></div>
-    </div>
-  `;
+    grid.textContent = hall.grid + " MW";
+    battery.textContent = hall.battery + " MW";
+    capacity.textContent = total + " MW";
+    load.textContent = hall.load + " MW";
+    noise.textContent = hall.noise + " dB";
+    water.textContent = hall.water;
 
-  if (overNoise) {
-    alertBox.innerHTML = `<div class="alert alert-danger"><strong>Alert:</strong> Noise level (${phase.noiseDb} dB) exceeds local limit (${state.limits.maxNoiseDb} dB). Apply fallback before submitting.</div>`;
-    submitBtn.disabled = true;
-  } else {
-    alertBox.innerHTML = `<div class="alert alert-success"><strong>OK:</strong> Phase is within power and noise limits.</div>`;
-    submitBtn.disabled = false;
-  }
+    if (hall.load > total || hall.noise > 60) {
+        status.textContent = "Warning - Phase Not Ready";
+        status.style.color = "red";
+
+        alertBox.textContent =
+            "Power overload or permit limit exceeded!";
+    } else {
+        status.textContent = "Phase Ready";
+        status.style.color = "green";
+
+        alertBox.textContent = "All limits are within range.";
+    }
 }
 
-select.addEventListener('change', (e) => {
-  state.selectedPhaseId = e.target.value;
-  GridBridgeDB.save(state);
-  render();
+phase.addEventListener("change", updatePlanner);
+
+document.getElementById("fallback").addEventListener("click", function () {
+    const hall = data[phase.value];
+
+    // Shift non-urgent AI load
+    hall.load = hall.load - 10;
+
+    // Switch to quieter cooling mode
+    hall.noise = 55;
+    hall.water = "Low";
+
+    updatePlanner();
 });
 
-shiftBtn.addEventListener('click', () => {
-  const phase = state.phases.find(p => p.id === state.selectedPhaseId);
-  phase.noiseDb = 52;
-  phase.loadShifted = true;
-  phase.permitStatus = 'Cleared (Acoustic Mode)';
-  phase.status = 'Ready for Utility';
-  GridBridgeDB.save(state);
-  render();
+document.getElementById("submit").addEventListener("click", function () {
+    const hall = data[phase.value];
+
+    if (hall.load > hall.grid + hall.battery || hall.noise > 60) {
+        alert("Resolve the alert before submitting!");
+        return;
+    }
+
+    const request = {
+        phase: phase.value,
+        grid: hall.grid,
+        battery: hall.battery,
+        load: hall.load,
+        noise: hall.noise,
+        water: hall.water,
+        status: "Pending"
+    };
+
+    try {
+        localStorage.setItem(
+            "gridbridge_phase_request",
+            JSON.stringify(request)
+        );
+
+        alert("Phase request submitted to Utility!");
+    } catch (error) {
+        alert("Browser storage unavailable. Please try again.");
+    }
 });
 
-submitBtn.addEventListener('click', () => {
-  const phase = state.phases.find(p => p.id === state.selectedPhaseId);
-  phase.status = 'Pending Utility';
-  GridBridgeDB.save(state);
-  render();
-});
-
-render();
+updatePlanner();

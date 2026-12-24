@@ -1,15 +1,91 @@
-/* Planner-only styles (Shapnom)*/
 
-/* TODO (Shapnom): Add custom Planner View styles here */
-.phase-select {
-  margin-left: 8px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  font-size: 0.9rem;
+* {
+    box-sizing: border-box;
 }
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #123b55;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header a {
+    color: #a7f3d0;
+    text-decoration: none;
+}
+
+main {
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 10px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+h2 {
+    color: #087f5b;
+}
+
+select, button {
+    padding: 10px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #087f5b;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+button:hover {
+    background: #065f46;
+}
+
+#status {
+    font-weight: bold;
+    color: #087f5b;
+}
+
+#alert {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.stats {
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
 }
