@@ -1,45 +1,59 @@
-/* Planner view (Shapnom)*/
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GridBridge — Planner View</title>
-  <link rel="stylesheet" href="../css/base.css" />
-  <link rel="stylesheet" href="../css/planner.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GridBridge - Planner</title>
+    <link rel="stylesheet" href="../css/planner.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html"><span class="brand-dot"></span><span>GridBridge</span></a>
-    <nav class="nav-links">
-      <a href="../index.html">Home</a>
-      <a class="active" href="planner.html">Planner</a>
-      <a href="utility.html">Utility</a>
-      <a href="overview.html">Overview</a>
-    </nav>
-  </header>
 
-  <main class="container">
-    <div class="hero">
-      <h1>Data Center Planner Console</h1>
-      <p>Pick a launch phase, check grid + battery MW, and resolve overload or noise alerts before submitting to Utility.</p>
-    </div>
+    <header>
+        <h1>GridBridge</h1>
+        <p>AI Data Center - Planner Dashboard</p>
+        <a href="../index.html">← Back to Home</a>
+    </header>
 
-    <!-- TODO (Shapnom): Expand UI cards/charts as needed -->
-    <div class="card">
-      <label for="phaseSelect"><strong>Select Phase:</strong></label>
-      <select id="phaseSelect" class="phase-select"></select>
-      <div id="plannerDetails" class="mt-2"></div>
-      <div id="plannerAlert"></div>
-      <div class="actions mt-2">
-        <button class="btn btn-outline" id="shiftLoadBtn" type="button">Apply Fallback: Shift Peak Load / Acoustic Mode</button>
-        <button class="btn" id="submitRequestBtn" type="button">Submit to Utility</button>
-      </div>
-    </div>
-  </main>
+    <main>
+        <section class="card">
+            <h2>Launch Phase</h2>
 
-  <script src="../js/data.js"></script>
-  <script src="../js/planner.js"></script>
+            <label for="phase">Select AI Hall:</label>
+            <select id="phase">
+                <option value="Hall 1">Hall 1</option>
+                <option value="Hall 2">Hall 2</option>
+            </select>
+
+            <div class="stats">
+                <p>Grid Power: <strong id="grid">40 MW</strong></p>
+                <p>Battery Power: <strong id="battery">20 MW</strong></p>
+                <p>Total Capacity: <strong id="capacity">60 MW</strong></p>
+                <p>AI Load: <strong id="load">50 MW</strong></p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Cooling & Environment</h2>
+            <p>Water Usage: <strong id="water">Low</strong></p>
+            <p>Noise Level: <strong id="noise">55 dB</strong></p>
+            <p>Permit Limit: <strong>60 dB</strong></p>
+        </section>
+
+        <section class="card">
+            <h2>Phase Status</h2>
+            <p id="status">Checking phase...</p>
+            <p id="alert"></p>
+
+            <button id="fallback">Apply Fallback</button>
+            <button id="submit">Submit to Utility</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>GridBridge Prototype | Sample Data Only</p>
+    </footer>
+
+    <script src="../js/planner.js"></script>
 </body>
 </html>
