@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/utility.css" />
 </head>
 <body>
+  <!-- Utility / Grid Coordinator view (Swapnomoy) -->
   <header class="topbar">
     <a class="brand" href="../index.html"><span class="brand-dot"></span><span>GridBridge</span></a>
     <nav class="nav-links">
@@ -22,12 +23,53 @@
 
   <main class="container">
     <div class="hero">
-      <h1>Utility & Grid Coordinator</h1>
-      <p>Review incoming phased power requests, toggle approvals, and manage peak-hour load shifting.</p>
+      <h1>Utility &amp; Grid Coordinator</h1>
+      <p>Review incoming phased power requests, approve or hold stages, and manage peak-hour load shifting.</p>
     </div>
 
-    <!-- TODO (Swapnomoy): Add extra filters or substation notes if needed -->
-    <div id="utilityList" class="grid grid-2"></div>
+    <!-- Limits currently in force (filled by js/utility.js from the shared state) -->
+    <section class="card limits-bar" id="utilityLimits" aria-label="Configured limits"></section>
+
+    <!-- Feedback messages for approve / hold / blocked / load shifting -->
+    <div id="utilityFeedback" class="feedback" role="status" aria-live="polite"></div>
+
+    <section aria-labelledby="requestsHeading">
+      <h2 id="requestsHeading" class="section-title">Incoming Requests</h2>
+      <div id="utilityList" class="grid grid-2"></div>
+    </section>
+
+    <section class="card load-panel" aria-labelledby="loadHeading">
+      <h2 id="loadHeading">Peak-Hour Load Management</h2>
+      <div class="load-layout">
+        <div class="load-info">
+          <p>
+            Peak hours are the times of day when electricity demand on the grid is highest.
+            Non-urgent AI workloads, such as model training, can be moved to quieter hours,
+            while time-critical work keeps running as normal.
+          </p>
+          <p class="muted mt-1">
+            This is a simplified simulation. The switch only records a load-shifted flag in the
+            shared prototype data. It does not control a real grid and does not change any MW value.
+          </p>
+        </div>
+
+        <div class="load-controls">
+          <label for="loadPhaseSelect"><strong>Phase</strong></label>
+          <select id="loadPhaseSelect" class="load-select"></select>
+
+          <p class="load-state">
+            Load shifting:
+            <span id="loadStateBadge" class="tag"></span>
+          </p>
+          <p id="loadSummary" class="muted"></p>
+
+          <div class="utility-actions">
+            <button class="btn btn-sm" id="shiftLoadBtn" type="button">Shift Non-Urgent Load</button>
+            <button class="btn btn-outline btn-sm" id="restoreLoadBtn" type="button">Return to Normal Load</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="../js/data.js"></script>
