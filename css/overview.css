@@ -1,39 +1,71 @@
 /* Admin/community overview styles (Ramisha) */
 
-.metric-card {
+.mb-1 {
+  margin-bottom: 10px;
+}
+
+.toolbar-card {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
 }
 
-.metric-label {
-  font-size: 0.85rem;
-  color: var(--muted);
-  font-weight: 600;
+.filter-group,
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.metric-value {
-  font-size: 1.7rem;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.2;
-}
-
-.metric-sub {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.chart-header {
+.overview-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  flex-wrap: wrap;
 }
 
-.chart-header h2 {
-  font-size: 1.05rem;
+.overview-header h2 {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 6px 0 4px;
+  line-height: 1.2;
+}
+
+.kpi-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Water, Noise (dB) & Power Mix Bars */
+.phase-chart-block {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.phase-chart-block:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.phase-chart-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .bar-list {
@@ -45,14 +77,19 @@
 .bar-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.bar-item:last-child {
+  margin-bottom: 0;
 }
 
 .bar-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text);
 }
 
 .bar-track {
@@ -62,6 +99,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   overflow: hidden;
+  display: flex;
 }
 
 .bar-fill {
@@ -75,6 +113,18 @@
 .bar-fill.warn { background: var(--warn-text); }
 .bar-fill.danger { background: var(--danger-text); }
 
+/* Stacked Grid + Battery Segment */
+.bar-seg-grid {
+  height: 100%;
+  background: var(--primary);
+}
+
+.bar-seg-battery {
+  height: 100%;
+  background: #60a5fa;
+}
+
+/* Phase Rollout Timeline */
 .timeline {
   display: flex;
   flex-direction: column;
@@ -108,15 +158,26 @@
   background: var(--success-text);
 }
 
-.timeline-title {
-  font-weight: 600;
-  font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.timeline-item.alert::before {
+  background: var(--danger-text);
 }
 
+.timeline-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.timeline-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* Simple Table */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -139,7 +200,7 @@
   color: var(--muted);
   font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .simple-table tbody tr:hover {
