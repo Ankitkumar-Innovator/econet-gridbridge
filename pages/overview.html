@@ -1,5 +1,7 @@
 <!-- Community & Admin overview (Ramisha) -->
 
+<!-- Community & Admin overview (Ramisha) -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,36 +28,35 @@
       <p>Monitor cooling water use, noise levels (dB), permit status, and rollout timeline across all phases.</p>
     </div>
 
-    <!-- Top KPI Cards -->
-    <div id="overviewStats" class="grid grid-3"></div>
+    <!-- KPI Stats Card -->
+    <div class="card">
+      <h2>Campus Snapshot</h2>
+      <div id="overviewStats" class="stats-grid"></div>
+    </div>
 
-    <!-- Water / Noise Bar Charts & Phase Rollout Timeline -->
-    <div class="grid grid-2 mt-2">
-      <div class="card">
-        <div class="chart-header">
-          <h2>Noise (dB) & Cooling Water Bars</h2>
-          <span class="badge" id="noiseLimitBadge">Limit: 55 dB</span>
-        </div>
-        <div id="overviewCharts" class="bar-list"></div>
-      </div>
+    <!-- Water & Noise Bar Charts -->
+    <div class="card">
+      <h2>Noise (dB) & Cooling Water Bars</h2>
+      <div id="overviewCharts" class="bar-list"></div>
+    </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <h2>Phase Rollout Timeline</h2>
-          <span class="tag tag-green">Closed-Loop Cooling</span>
-        </div>
-        <div id="overviewTimeline" class="timeline"></div>
-      </div>
+    <!-- Phase Rollout Timeline -->
+    <div class="card">
+      <h2>Phase Rollout Timeline</h2>
+      <div id="overviewTimeline" class="timeline"></div>
     </div>
 
     <!-- Phase Summary Table -->
-    <div class="card mt-2">
+    <div class="card">
       <h2>Phase Summary</h2>
-      <div id="overviewTable" class="mt-1"></div>
+      <div id="overviewTable"></div>
     </div>
   </main>
+
+  <footer>GridBridge Econet Prototype • Community & Admin Portal</footer>
 
   <script src="../js/data.js"></script>
   <script src="../js/overview.js"></script>
 </body>
 </html>
+
