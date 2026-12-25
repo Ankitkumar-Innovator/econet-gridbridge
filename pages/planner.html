@@ -1,59 +1,153 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GridBridge - Planner</title>
-    <link rel="stylesheet" href="../css/planner.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridBridge — Planner Dashboard</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/planner.css" />
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot"></span>
+      <span>GridBridge</span>
+      <span class="badge">Planner</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="../index.html">Home</a>
+      <a class="active" href="planner.html">Planner</a>
+      <a href="utility.html">Utility</a>
+      <a href="overview.html">Overview</a>
+    </nav>
+  </header>
 
-    <header>
-        <h1>GridBridge</h1>
-        <p>AI Data Center - Planner Dashboard</p>
-        <a href="../index.html">← Back to Home</a>
-    </header>
+  <main class="container">
+    <section class="hero hero-banner planner-hero">
+      <div class="planner-hero-top">
+        <div>
+          <div class="hero-eyebrow">01 · Data Center Planner Console</div>
+          <h1>Phased Launch &amp; Load Planner</h1>
+          <p>
+            Select an AI hall, inspect grid + battery MW splits against requested load, and resolve
+            noise or capacity alerts before submitting to Utility.
+          </p>
+        </div>
+        <div class="planner-selector-box">
+          <label for="phase" class="status-label">Select AI Hall</label>
+          <select id="phase" class="phase-select">
+            <option value="hall-1">Hall 1 — Early AI Launch</option>
+            <option value="hall-2">Hall 2 — Expansion Phase</option>
+          </select>
+        </div>
+      </div>
 
-    <main>
-        <section class="card">
-            <h2>Launch Phase</h2>
+      <div class="planner-meta-strip">
+        <span id="statusBadge" class="tag tag-amber">Checking phase...</span>
+        <span id="coolingBadge" class="muted">Cooling: Closed-Loop Liquid (Dry Cooler)</span>
+        <span id="permitBadge" class="muted">Permit: Pending</span>
+      </div>
+    </section>
 
-            <label for="phase">Select AI Hall:</label>
-            <select id="phase">
-                <option value="Hall 1">Hall 1</option>
-                <option value="Hall 2">Hall 2</option>
-            </select>
+    <section class="grid grid-2 mt-2">
+      <div class="card">
+        <div class="planner-card-head">
+          <h2>Launch Phase &amp; Power Split</h2>
+          <span class="muted" id="gridLimitLabel">Grid cap: 25 MW</span>
+        </div>
 
-            <div class="stats">
-                <p>Grid Power: <strong id="grid">40 MW</strong></p>
-                <p>Battery Power: <strong id="battery">20 MW</strong></p>
-                <p>Total Capacity: <strong id="capacity">60 MW</strong></p>
-                <p>AI Load: <strong id="load">50 MW</strong></p>
-            </div>
-        </section>
+        <div class="planner-kpi-grid mt-2">
+          <div class="kpi-chip">
+            <span class="kpi-label">Grid Power</span>
+            <span class="kpi-value" id="grid">15 MW</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-label">Battery Power</span>
+            <span class="kpi-value" id="battery">7 MW</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-label">Total Capacity</span>
+            <span class="kpi-value" id="capacity">22 MW</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-label">Requested AI Load</span>
+            <span class="kpi-value" id="load">22 MW</span>
+          </div>
+        </div>
 
-        <section class="card">
-            <h2>Cooling & Environment</h2>
-            <p>Water Usage: <strong id="water">Low</strong></p>
-            <p>Noise Level: <strong id="noise">55 dB</strong></p>
-            <p>Permit Limit: <strong>60 dB</strong></p>
-        </section>
+        <div class="meter-block mt-2">
+          <div class="meter-row">
+            <span>Load vs. Capacity Utilization</span>
+            <strong id="loadRatioText">100%</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="loadBar"></div>
+          </div>
+        </div>
+      </div>
 
-        <section class="card">
-            <h2>Phase Status</h2>
-            <p id="status">Checking phase...</p>
-            <p id="alert"></p>
+      <div class="card">
+        <div class="planner-card-head">
+          <h2>Cooling &amp; Environment</h2>
+          <span class="muted" id="noiseLimitLabel">Limit: 55 dB</span>
+        </div>
 
-            <button id="fallback">Apply Fallback</button>
-            <button id="submit">Submit to Utility</button>
-        </section>
-    </main>
+        <div class="planner-kpi-grid mt-2">
+          <div class="kpi-chip">
+            <span class="kpi-label">Water Usage</span>
+            <span class="kpi-value" id="water">Low (92% recycled)</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-label">Noise Level</span>
+            <span class="kpi-value" id="noise">50 dB</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-label">Acoustic Limit</span>
+            <span class="kpi-value" id="noiseCapValue">55 dB</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-label">Fallback State</span>
+            <span class="kpi-value" id="fallbackState">Standard</span>
+          </div>
+        </div>
 
-    <footer>
-        <p>GridBridge Prototype | Sample Data Only</p>
-    </footer>
+        <div class="meter-block mt-2">
+          <div class="meter-row">
+            <span>Property-Line Noise Margin</span>
+            <strong id="noiseRatioText">Within limit</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="noiseBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script src="../js/planner.js"></script>
+    <section class="card mt-2">
+      <div class="planner-card-head">
+        <div>
+          <h2>Phase Readiness &amp; Utility Submission</h2>
+          <p id="status" class="planner-status-text mt-1">Checking phase...</p>
+        </div>
+      </div>
+
+      <div id="alert" class="alert alert-warn" role="status">Checking limits...</div>
+
+      <div class="actions mt-2">
+        <button id="fallback" class="btn btn-outline" type="button">Apply Fallback (Shift Load &amp; Acoustic Mode)</button>
+        <button id="submit" class="btn" type="button">Submit to Utility</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>GridBridge Prototype · Planner View (Shapnom)</span>
+      <span>Sample data only · Synced via localStorage</span>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/planner.js"></script>
 </body>
 </html>

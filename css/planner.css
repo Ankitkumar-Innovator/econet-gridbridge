@@ -1,91 +1,130 @@
-
-* {
-    box-sizing: border-box;
+/* Planner View styles aligned with GridBridge base design system */
+.planner-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+.planner-selector-box {
+  min-width: 240px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-header {
-    background: #123b55;
-    color: white;
-    padding: 20px;
+.phase-select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.planner-meta-strip {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+.planner-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.planner-card-head h2 {
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+}
+
+.planner-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.meter-block {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.meter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.meter-track {
+  width: 100%;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.meter-fill.is-warn {
+  background: #d97706;
+}
+
+.meter-fill.is-danger {
+  background: #dc2626;
+}
+
+.meter-fill.is-ok {
+  background: #16a34a;
+}
+
+.planner-status-text {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .planner-selector-box {
+    width: 100%;
+  }
+
+  .planner-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions .btn {
+    width: 100%;
     text-align: center;
-}
-
-header a {
-    color: #a7f3d0;
-    text-decoration: none;
-}
-
-main {
-    max-width: 800px;
-    margin: 25px auto;
-    padding: 10px;
-}
-
-.card {
-    background: white;
-    padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #0001;
-}
-
-h2 {
-    color: #087f5b;
-}
-
-select, button {
-    padding: 10px;
-    margin: 8px 5px 8px 0;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
-
-button {
-    background: #087f5b;
-    color: white;
-    cursor: pointer;
-    border: none;
-}
-
-button:hover {
-    background: #065f46;
-}
-
-#status {
-    font-weight: bold;
-    color: #087f5b;
-}
-
-#alert {
-    color: #b91c1c;
-    font-weight: bold;
-}
-
-.stats {
-    background: #f8fafc;
-    padding: 10px;
-    border-radius: 8px;
-}
-
-footer {
-    text-align: center;
-    padding: 15px;
-    color: #64748b;
-}
-
-@media (max-width: 600px) {
-    main {
-        margin: 10px;
-    }
-
-    .card {
-        padding: 15px;
-    }
+  }
 }

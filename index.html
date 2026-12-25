@@ -1,11 +1,9 @@
-/* Role selector / entry screen (Ankit)*/
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GridBridge — Select Role</title>
+  <title>GridBridge — Phased AI Data Center Launch Portal</title>
   <link rel="stylesheet" href="css/base.css" />
 </head>
 <body>
@@ -13,58 +11,127 @@
     <div class="brand">
       <span class="brand-dot"></span>
       <span>GridBridge</span>
-      <span class="badge">Econet Prototype</span>
+      <span class="badge">Team Econet · Prototype</span>
     </div>
-    <button class="btn btn-outline btn-sm" id="resetBtn" type="button">Reset Demo Data</button>
+    <div class="topbar-actions">
+      <span class="sync-pill" title="Shared across Planner, Utility, and Overview">localStorage Sync</span>
+      <button class="btn btn-outline btn-sm" id="resetBtn" type="button">Reset Demo Data</button>
+    </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero hero-banner">
+      <div class="hero-eyebrow">Concept A · Phased Grid + Modular Battery + Closed-Loop Cooling</div>
       <h1>Phased AI Data Center Launch Portal</h1>
       <p>
-        Manage early AI server capacity using partial grid power, modular battery storage,
-        and closed-loop liquid cooling while keeping noise and water use low.
+        Bridge a 4-year utility interconnect delay without losing early AI workloads. Coordinate phased
+        grid + battery capacity, grid approvals, and community noise/water limits in one shared workflow.
       </p>
+
+      <div class="kpi-row" aria-label="Key scenario metrics">
+        <div class="kpi-chip">
+          <span class="kpi-value">4 Years</span>
+          <span class="kpi-label">Grid delay bypassed via staging</span>
+        </div>
+        <div class="kpi-chip">
+          <span class="kpi-value">≤ 55 dB</span>
+          <span class="kpi-label">Property-line noise guardrail</span>
+        </div>
+        <div class="kpi-chip">
+          <span class="kpi-value">Closed-Loop</span>
+          <span class="kpi-label">Dry-cooler liquid water reuse</span>
+        </div>
+        <div class="kpi-chip">
+          <span class="kpi-value">DFV 3.7</span>
+          <span class="kpi-label">40% D · 30% F · 30% V</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-head">
+      <h2>Choose a Stakeholder Workspace</h2>
+      <p class="muted">Every view reads and writes the same browser state so live demos stay synchronized.</p>
     </section>
 
     <section class="grid grid-3" id="roleCards">
       <a class="card role-card" href="pages/planner.html">
-        <span class="tag tag-blue">Data Center Planner</span>
+        <div class="role-card-top">
+          <span class="tag tag-blue">01 · Data Center Planner</span>
+          <span class="owner-tag">Shapnom</span>
+        </div>
         <h2>Planner Console</h2>
-        <p>Select Hall 1 / Hall 2 phases, check grid + battery MW, and handle overload or permit alerts.</p>
+        <p>Select Hall 1 or Hall 2 phases, inspect grid + battery MW splits, and resolve noise or permit alerts.</p>
         <span class="card-link">Open Planner View →</span>
       </a>
 
       <a class="card role-card" href="pages/utility.html">
-        <span class="tag tag-amber">Utility / Grid Coordinator</span>
+        <div class="role-card-top">
+          <span class="tag tag-amber">02 · Utility Coordinator</span>
+          <span class="owner-tag">Swapnomoy</span>
+        </div>
         <h2>Grid Approvals</h2>
-        <p>Review incoming phased power requests, approve or hold stages, and shift peak-hour loads.</p>
+        <p>Review incoming phase requests, verify MW and dB rules, and approve, hold, or shift peak loads.</p>
         <span class="card-link">Open Utility View →</span>
       </a>
 
       <a class="card role-card" href="pages/overview.html">
-        <span class="tag tag-green">Community & Admin</span>
+        <div class="role-card-top">
+          <span class="tag tag-green">03 · Community &amp; Admin</span>
+          <span class="owner-tag">Ramisha</span>
+        </div>
         <h2>Campus Overview</h2>
-        <p>Track cooling water use, noise levels (dB), permit status, and phase rollout timeline.</p>
+        <p>Track cooling water recycling, noise bars, permit compliance, and rollout milestones across halls.</p>
         <span class="card-link">Open Overview →</span>
       </a>
     </section>
 
-    <section class="card status-strip" id="quickStatus">
+    <section class="card status-strip" id="quickStatus" aria-live="polite">
       <!-- Populated automatically from js/data.js -->
     </section>
+
+    <section class="card flow-card mt-2">
+      <div class="flow-header">
+        <strong>Demo Walkthrough Flow</strong>
+        <span class="muted">Mock data only · No live SCADA or billing backend</span>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><span>1</span> Pick Hall 2 &amp; trigger/resolve alert</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>2</span> Utility checks limits &amp; approves</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>3</span> Admin verifies water, dB &amp; export</div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>GridBridge · Assessments 06 &amp; 07 Prototype</span>
+      <span>Ankit Kumar Shaw · Shapnom Parvin · Swapnomoy Sarkar · Ramisha Fathma</span>
+    </div>
+  </footer>
 
   <script src="js/data.js"></script>
   <script>
     const state = GridBridgeDB.load();
     const strip = document.getElementById('quickStatus');
     const active = state.phases.find(p => p.id === state.selectedPhaseId) || state.phases[0];
+    const isAlert = active.noiseDb > state.limits.maxNoiseDb;
 
     strip.innerHTML = `
-      <div><strong>Active Phase:</strong> ${active.name} (${active.status})</div>
-      <div><strong>Grid + Battery:</strong> ${active.gridMW} MW grid + ${active.batteryMW} MW battery</div>
-      <div><strong>Water / Noise:</strong> ${active.waterUse} | ${active.noiseDb} dB</div>
+      <div class="status-item">
+        <span class="status-label">Active Phase</span>
+        <strong>${active.name}</strong>
+        <span class="tag ${isAlert ? 'tag-red' : 'tag-blue'}">${active.status}</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Power Split</span>
+        <strong>${active.gridMW} MW grid + ${active.batteryMW} MW battery</strong>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Water / Noise</span>
+        <strong>${active.waterUse} · ${active.noiseDb} dB</strong>
+      </div>
     `;
 
     document.getElementById('resetBtn').addEventListener('click', () => {
