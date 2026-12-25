@@ -11,7 +11,11 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html"><span class="brand-dot"></span><span>GridBridge</span></a>
+    <a class="brand" href="../index.html">
+      <span class="brand-dot"></span>
+      <span>GridBridge</span>
+      <span class="badge">Econet Prototype</span>
+    </a>
     <nav class="nav-links">
       <a href="../index.html">Home</a>
       <a href="planner.html">Planner</a>
@@ -21,38 +25,65 @@
   </header>
 
   <main class="container">
-    <div class="hero">
+    <section class="hero">
       <h1>Community & Admin Overview</h1>
-      <p>Monitor cooling water use, noise levels (dB), permit status, and rollout timeline across all phases.</p>
-    </div>
+      <p>
+        Monitor cooling water use, noise levels (dB), permit status, and phase rollout timeline
+        across all early AI data center stages.
+      </p>
+      <div id="complianceBanner"></div>
+    </section>
 
-    <!-- Top KPI Cards -->
-    <div id="overviewStats" class="grid grid-3"></div>
+    <!-- Interactive Filter & Action Toolbar -->
+    <section class="card toolbar-card">
+      <div class="filter-group" id="phaseFilters">
+        <button class="btn btn-sm" data-filter="all" type="button">All Phases</button>
+        <button class="btn btn-outline btn-sm" data-filter="hall-1" type="button">Hall 1</button>
+        <button class="btn btn-outline btn-sm" data-filter="hall-2" type="button">Hall 2</button>
+        <button class="btn btn-outline btn-sm" data-filter="alerts" type="button">Alerts Only</button>
+      </div>
+      <div class="action-group">
+        <button class="btn btn-outline btn-sm" id="exportCsvBtn" type="button">Export CSV</button>
+        <button class="btn btn-outline btn-sm" id="resetOverviewBtn" type="button">Reset Demo</button>
+      </div>
+    </section>
 
-    <!-- Water / Noise Bar Charts & Phase Rollout Timeline -->
-    <div class="grid grid-2 mt-2">
+    <!-- Campus Snapshot (KPI Cards) -->
+    <section class="mt-2">
+      <div class="overview-header mb-1">
+        <h2>Campus Snapshot</h2>
+        <span class="muted" id="lastUpdatedText">Live local state</span>
+      </div>
+      <div id="overviewStats" class="grid grid-3"></div>
+    </section>
+
+    <!-- Noise (dB) & Cooling Water Bars + Phase Rollout Timeline -->
+    <section class="grid grid-2 mt-2">
       <div class="card">
-        <div class="chart-header">
+        <div class="overview-header">
           <h2>Noise (dB) & Cooling Water Bars</h2>
           <span class="badge" id="noiseLimitBadge">Limit: 55 dB</span>
         </div>
-        <div id="overviewCharts" class="bar-list"></div>
+        <div id="overviewCharts" class="bar-list mt-2"></div>
       </div>
 
       <div class="card">
-        <div class="chart-header">
+        <div class="overview-header">
           <h2>Phase Rollout Timeline</h2>
           <span class="tag tag-green">Closed-Loop Cooling</span>
         </div>
-        <div id="overviewTimeline" class="timeline"></div>
+        <div id="overviewTimeline" class="timeline mt-2"></div>
       </div>
-    </div>
+    </section>
 
     <!-- Phase Summary Table -->
-    <div class="card mt-2">
-      <h2>Phase Summary</h2>
-      <div id="overviewTable" class="mt-1"></div>
-    </div>
+    <section class="card mt-2">
+      <div class="overview-header">
+        <h2>Phase Summary</h2>
+        <span class="muted">Includes acoustic mitigation & dispatch mode</span>
+      </div>
+      <div id="overviewTable" class="mt-2"></div>
+    </section>
   </main>
 
   <script src="../js/data.js"></script>
