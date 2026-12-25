@@ -1,4 +1,4 @@
-/* Community & Admin overview (Ramisha) */ 
+<!-- Community & Admin overview (Ramisha) -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -26,8 +26,29 @@
       <p>Monitor cooling water use, noise levels (dB), permit status, and rollout timeline across all phases.</p>
     </div>
 
-    <!-- TODO (Ramisha): Add simple bar charts or timeline visuals here -->
+    <!-- Top KPI Cards -->
     <div id="overviewStats" class="grid grid-3"></div>
+
+    <!-- Water / Noise Bar Charts & Phase Rollout Timeline -->
+    <div class="grid grid-2 mt-2">
+      <div class="card">
+        <div class="chart-header">
+          <h2>Noise (dB) & Cooling Water Bars</h2>
+          <span class="badge" id="noiseLimitBadge">Limit: 55 dB</span>
+        </div>
+        <div id="overviewCharts" class="bar-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="chart-header">
+          <h2>Phase Rollout Timeline</h2>
+          <span class="tag tag-green">Closed-Loop Cooling</span>
+        </div>
+        <div id="overviewTimeline" class="timeline"></div>
+      </div>
+    </div>
+
+    <!-- Phase Summary Table -->
     <div class="card mt-2">
       <h2>Phase Summary</h2>
       <div id="overviewTable" class="mt-1"></div>
