@@ -1,9 +1,6 @@
 /* Water, noise (dB), and timeline rendering (Shapnom) */
 /* Enhanced KPI cards, water/noise bars, and timeline display (Ramisha) */
 
-/* Water, noise (dB), and timeline rendering (Shapnom) */
-/* Enhanced KPI cards, water/noise bars, and timeline display (Ramisha) */
-
 const state = GridBridgeDB.load();
 const stats = document.getElementById('overviewStats');
 const chartsWrap = document.getElementById('overviewCharts');
@@ -15,52 +12,59 @@ const avgNoise = Math.round(state.phases.reduce((sum, p) => sum + p.noiseDb, 0) 
 const totalMW = state.phases.reduce((sum, p) => sum + p.gridMW + p.batteryMW, 0);
 const maxDb = state.limits.maxNoiseDb;
 
-// 1. KPI Stats Boxes (.stats)
+document.getElementById('noiseLimitBadge').textContent = `Limit: ${maxDb} dB`;
+
+function getTagClass(text) {
+  const val = text.toLowerCase();
+  if (val.includes('cleared') || val.includes('approved')) return 'tag-green';
+  if (val.includes('alert') || val.includes('overload')) return 'tag-red';
+  return 'tag-amber';
+}
+
+// 1. KPI Cards
 const noiseExceeded = avgNoise > maxDb;
 stats.innerHTML = `
-  <div class="stats">
-    <div class="stats-label">Approved Phases</div>
-    <div class="stats-value">${approvedCount} / ${state.phases.length}</div>
-    <div id="status">${approvedCount === state.phases.length ? 'All Phases Approved' : 'Rollout In Progress'}</div>
+  <div class="card metric-card">
+    <span class="metric-label">Approved Phases</span>
+    <span class="metric-value">${approvedCount} / ${state.phases.length}</span>
+    <span class="metric-sub">${approvedCount === state.phases.length ? 'All phases cleared' : 'Staged rollout active'}</span>
   </div>
-  <div class="stats">
-    <div class="stats-label">Planned Capacity</div>
-    <div class="stats-value">${totalMW} MW</div>
-    <div class="stats-label">Grid + Modular Battery</div>
+  <div class="card metric-card">
+    <span class="metric-label">Planned Capacity</span>
+    <span class="metric-value">${totalMW} MW</span>
+    <span class="metric-sub">Grid + modular battery</span>
   </div>
-  <div class="stats">
-    <div class="stats-label">Average Noise</div>
-    <div class="stats-value">${avgNoise} dB</div>
-    <div id="${noiseExceeded ? 'alert' : 'status'}">
-      ${noiseExceeded ? `Exceeds ${maxDb} dB limit` : `Within ${maxDb} dB limit`}
-    </div>
+  <div class="card metric-card">
+    <span class="metric-label">Average Noise</span>
+    <span class="metric-value">${avgNoise} dB</span>
+    <span class="metric-sub">${noiseExceeded ? `Exceeds ${maxDb} dB cap` : `Within ${maxDb} dB community limit`}</span>
   </div>
 `;
 
-// 2. Water & Noise (dB) Bars
+// 2. Water & Noise (dB) Threshold Bars
 chartsWrap.innerHTML = state.phases.map(p => {
   const dbPct = Math.min(100, Math.round((p.noiseDb / 70) * 100));
-  const dbClass = p.noiseDb > maxDb ? 'danger' : p.noiseDb >= maxDb - 3 ? 'warn' : '';
+  const dbState = p.noiseDb > maxDb ? 'danger' : p.noiseDb >= maxDb - 3 ? 'warn' : 'safe';
   const recycleMatch = p.waterUse.match(/(\d+)%/);
   const waterPct = recycleMatch ? Number(recycleMatch[1]) : 90;
 
   return `
-    <div>
+    <div class="bar-item">
       <div class="bar-meta">
         <span>${p.name} — Noise</span>
-        <span class="${p.noiseDb > maxDb ? 'status-alert' : 'status-ok'}">${p.noiseDb} / ${maxDb} dB</span>
+        <strong>${p.noiseDb} / ${maxDb} dB</strong>
       </div>
       <div class="bar-track">
-        <div class="bar-fill ${dbClass}" style="width: ${dbPct}%"></div>
+        <div class="bar-fill ${dbState}" style="width: ${dbPct}%"></div>
       </div>
     </div>
-    <div>
+    <div class="bar-item">
       <div class="bar-meta">
         <span>${p.name} — Water Recycled</span>
-        <span class="status-ok">${waterPct}% closed-loop</span>
+        <strong>${waterPct}% closed-loop</strong>
       </div>
       <div class="bar-track">
-        <div class="bar-fill" style="width: ${waterPct}%"></div>
+        <div class="bar-fill safe" style="width: ${waterPct}%"></div>
       </div>
     </div>
   `;
@@ -71,12 +75,16 @@ timelineWrap.innerHTML = state.phases.map(p => {
   const isDone = p.status.toLowerCase().includes('approved');
   const isActive = p.id === state.selectedPhaseId;
   const dotClass = isDone ? 'done' : isActive ? 'active' : '';
-  const statusClass = isDone ? 'status-ok' : p.noiseDb > maxDb ? 'status-alert' : '';
 
   return `
     <div class="timeline-item ${dotClass}">
-      <div><strong>${p.name}</strong> — <span class="${statusClass}">${p.status}</span></div>
-      <div class="stats-label">${p.gridMW} MW grid + ${p.batteryMW} MW battery • ${p.coolingMode}</div>
+      <div class="timeline-title">
+        <span>${p.name}</span>
+        <span class="tag ${getTagClass(p.status)}">${p.status}</span>
+      </div>
+      <p class="muted mt-1">
+        ${p.gridMW} MW grid + ${p.batteryMW} MW battery • ${p.coolingMode}
+      </p>
     </div>
   `;
 }).join('');
@@ -101,9 +109,9 @@ tableWrap.innerHTML = `
             <td><strong>${p.name}</strong></td>
             <td>${p.gridMW} + ${p.batteryMW} MW</td>
             <td>${p.waterUse}</td>
-            <td class="${p.noiseDb > maxDb ? 'status-alert' : 'status-ok'}">${p.noiseDb} dB</td>
-            <td>${p.permitStatus}</td>
-            <td class="${p.status === 'Approved' ? 'status-ok' : p.noiseDb > maxDb ? 'status-alert' : ''}">${p.status}</td>
+            <td>${p.noiseDb} dB</td>
+            <td><span class="tag ${getTagClass(p.permitStatus)}">${p.permitStatus}</span></td>
+            <td><span class="tag ${getTagClass(p.status)}">${p.status}</span></td>
           </tr>
         `).join('')}
       </tbody>
